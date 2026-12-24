@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b1b1b">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Your certificate is here.">
+  <title>Ahmed Tolba Certificate</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1b1b'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Georgia,serif' text-anchor='middle' fill='%23c1ff72'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --dark: #1b1b1b;
+      --green: #c1ff72;
+      --text: #c1ff72;
+      --muted: rgba(193, 255, 114, .78);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { background: var(--dark); }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 18px calc(18px + env(safe-area-inset-bottom));
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ---------- Background ---------- */
+    .background {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(ellipse 60% 45% at 50% 40%, rgba(193, 255, 114, .10), transparent 70%),
+        #1b1b1b;
+    }
+
+    #stars {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* ---------- Card ---------- */
+    main {
+      flex: 1;
+      width: 100%;
+      display: grid;
+      place-items: center;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      padding: 52px 20px 36px;
+      text-align: center;
+      border-radius: 28px;
+      border: 1px solid rgba(193, 255, 114, .18);
+      background: linear-gradient(150deg, rgba(193, 255, 114, .11), rgba(193, 255, 114, .035));
+      -webkit-backdrop-filter: blur(16px) saturate(130%);
+      backdrop-filter: blur(16px) saturate(130%);
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, .55),
+        inset 0 1px 0 rgba(193, 255, 114, .14);
+      overflow: hidden;
+      animation: rise .9s cubic-bezier(.2,.7,.2,1) .15s both;
+    }
+
+    /* ---------- Name + big M ---------- */
+    .hero {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 190px;
+      isolation: isolate;
+    }
+
+    .monogram {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -54%);
+      width: 250px;
+      height: 220px;
+      z-index: -1;
+      overflow: visible;
+    }
+
+    .monogram text {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 500;
+      font-size: 250px;
+    }
+
+    .monogram .letter {
+      fill: url(#mFill);
+      stroke: rgba(193, 255, 114, .20);
+      stroke-width: 1;
+    }
+
+    .monogram .shine { fill: url(#mShine); }
+
+    .sparkle {
+      position: absolute;
+      top: 18px;
+      right: calc(50% - 105px);
+      width: 26px;
+      height: 26px;
+      opacity: 0;
+      background: radial-gradient(circle, #c1ff72 0 8%, rgba(193, 255, 114, .6) 14%, transparent 42%);
+      animation: sparkle 1.6s ease-in-out 1.7s both;
+    }
+
+    .sparkle::before,
+    .sparkle::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 1.5px;
+      transform: translate(-50%, -50%);
+      background: linear-gradient(90deg, transparent, #c1ff72, transparent);
+    }
+
+    .sparkle::after { transform: translate(-50%, -50%) rotate(90deg); }
+
+    h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(1.75rem, 8.4vw, 3rem);
+      white-space: nowrap;
+      line-height: 1.15;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, .8);
+      animation: rise .9s ease .5s both;
+    }
+
+    .name {
+      display: inline-block;
+      background: linear-gradient(var(--green), var(--green));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: none;
+    }
+
+    .wave {
+      display: inline-block;
+      font-size: .7em;
+      transform-origin: 70% 75%;
+      animation: wave 1.8s ease-in-out 1.6s 1;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.02rem;
+      animation: rise .9s ease .75s both;
+    }
+
+    .divider {
+      width: 90px;
+      height: 1px;
+      margin: 24px auto 28px;
+      background: linear-gradient(90deg, transparent, rgba(193, 255, 114, .75), transparent);
+      animation: fade 1s ease .9s both;
+    }
+
+    /* ---------- Button + link ---------- */
+    .actions { animation: rise .9s ease 1s both; }
+
+    .button {
+      display: block;
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 999px;
+      color: var(--dark);
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      background: var(--green);
+      box-shadow: 0 10px 30px rgba(193, 255, 114, .35);
+      transition: transform .25s ease, box-shadow .25s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(193, 255, 114, .5);
+    }
+
+    .button:active { transform: translateY(0) scale(.98); }
+
+    .all-link {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 8px 12px;
+      color: var(--muted);
+      font-size: .9rem;
+      text-underline-offset: 4px;
+      text-decoration-color: rgba(193, 255, 114, .45);
+      transition: color .2s ease;
+    }
+
+    .all-link:hover { color: var(--text); }
+
+    a:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 3px;
+    }
+
+    footer {
+      margin-top: 22px;
+      font-size: .78rem;
+      letter-spacing: .03em;
+      color: rgba(193, 255, 114, .65);
+      text-align: center;
+      animation: fade 1s ease 1.3s both;
+    }
+
+    /* ---------- Animations ---------- */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fade {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes sparkle {
+      0%   { opacity: 0; transform: scale(.2) rotate(0deg); }
+      45%  { opacity: 1; transform: scale(1.25) rotate(35deg); }
+      100% { opacity: 0; transform: scale(.4) rotate(70deg); }
+    }
+
+    @keyframes wave {
+      0%, 100% { transform: rotate(0); }
+      20%, 60% { transform: rotate(16deg); }
+      40%, 80% { transform: rotate(-8deg); }
+    }
+
+    /* Short screens (phone in landscape, small phones) */
+    @media (max-height: 640px) {
+      .card { padding: 30px 20px 24px; }
+      .hero { min-height: 150px; }
+      .monogram { width: 200px; height: 176px; }
+      .sparkle { top: 10px; right: calc(50% - 85px); }
+      .divider { margin: 18px auto 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .sparkle { display: none; }
+      .shine { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="background" aria-hidden="true"></div>
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <main>
+    <section class="card">
+      <div class="hero">
+        <svg class="monogram" viewBox="0 0 250 220" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="mFill" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#c1ff72" stop-opacity=".22"/>
+              <stop offset="55%" stop-color="#c1ff72" stop-opacity=".17"/>
+              <stop offset="100%" stop-color="#c1ff72" stop-opacity=".20"/>
+            </linearGradient>
+            <linearGradient id="mShine" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="90" y2="45" gradientTransform="translate(-120 0)">
+              <stop offset="0%" stop-color="#c1ff72" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#c1ff72" stop-opacity=".55"/>
+              <stop offset="100%" stop-color="#c1ff72" stop-opacity="0"/>
+              <animateTransform id="shineMove" attributeName="gradientTransform" type="translate" from="-120 0" to="340 0" begin="indefinite" dur="1.5s" fill="freeze"/>
+            </linearGradient>
+          </defs>
+          <text class="letter" x="125" y="190" text-anchor="middle">A</text>
+          <text class="shine" x="125" y="190" text-anchor="middle">A</text>
+        </svg>
+        <span class="sparkle" aria-hidden="true"></span>
+        <h1>Hello,<br><span class="name">Ahmed Tolba!</span> <span class="wave" aria-hidden="true">👋</span></h1>
+      </div>
+
+      <p class="subtitle">Your certificate is here.</p>
+      <div class="divider" aria-hidden="true"></div>
+
+      <div class="actions">
+        <a class="button" href="https://mohamed-mma.github.io/DR_WalaaElMasry-certificates/#chapter-3">View Your Certificate</a>
+        <a class="all-link" href="https://mohamed-mma.github.io/DR_WalaaElMasry-certificates/#chapter-3">All Certificates</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>Developed for you by Mohamed Mahmoud</footer>
+
+  <script>
+    (function () {
+      var canvas = document.getElementById("stars");
+      var ctx = canvas.getContext("2d");
+      var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+      var stars = [];
+      var width = 0;
+      var height = 0;
+      var frameId = null;
+      var lastTime = 0;
+
+      function random(min, max) {
+        return Math.random() * (max - min) + min;
+      }
+
+      function createStars() {
+        var count = Math.min(130, Math.round((width * height) / 8000));
+        var colors = ["193,255,114"];
+        stars = [];
+        for (var i = 0; i < count; i++) {
+          stars.push({
+            x: random(0, width),
+            y: random(0, height),
+            r: random(0.4, 1.5),
+            speed: random(2, 7),          // pixels per second
+            phase: random(0, Math.PI * 2),
+            color: colors[Math.floor(Math.random() * colors.length)]
+          });
+        }
+      }
+
+      function dot(x, y, r, color, alpha) {
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(" + color + "," + alpha + ")";
+        ctx.fill();
+      }
+
+      function draw(time) {
+        ctx.clearRect(0, 0, width, height);
+        var t = time / 1000;
+
+        stars.forEach(function (s) {
+          dot(s.x, s.y, s.r, s.color, 0.45 + 0.35 * Math.sin(t * 0.8 + s.phase));
+        });
+      }
+
+      function animate(time) {
+        var delta = lastTime ? Math.min((time - lastTime) / 1000, 0.05) : 0;
+        lastTime = time;
+
+        stars.forEach(function (s) {
+          s.y -= s.speed * delta;
+          if (s.y < -2) {
+            s.y = height + 2;
+            s.x = random(0, width);
+          }
+        });
+
+        draw(time);
+        frameId = requestAnimationFrame(animate);
+      }
+
+      function start() {
+        if (frameId) cancelAnimationFrame(frameId);
+        frameId = null;
+        lastTime = 0;
+        if (motionQuery.matches) {
+          draw(0);
+        } else {
+          frameId = requestAnimationFrame(animate);
+        }
+      }
+
+      function resize() {
+        var newWidth = window.innerWidth;
+        var newHeight = window.innerHeight;
+        var ratio = Math.min(window.devicePixelRatio || 1, 2);
+        // Mobile address bars change the height while scrolling: keep the same stars then
+        var needNewStars = newWidth !== width;
+        width = newWidth;
+        height = newHeight;
+        canvas.width = width * ratio;
+        canvas.height = height * ratio;
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        if (needNewStars) createStars();
+        start();
+      }
+
+      window.addEventListener("resize", resize);
+      if (motionQuery.addEventListener) {
+        motionQuery.addEventListener("change", start);
+      }
+      resize();
+
+      // Light sweep across the A after the page opens
+      var shine = document.getElementById("shineMove");
+      if (!motionQuery.matches && shine && shine.beginElement) {
+        setTimeout(function () { shine.beginElement(); }, 1100);
+      }
+    })();
+  </script>
+</body>
+</html>
